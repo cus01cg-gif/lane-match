@@ -7,18 +7,21 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F6F4;color:#14201B}
-button{font-family:inherit;cursor:pointer}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
 .top{background:#14201B;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
 .top h1{margin:0;font-size:18px}
 .badge-sample{font-size:12px;background:#F5D0A5;color:#5A2D05;padding:6px 12px;border-radius:999px;font-weight:600}
 .wrap{padding:20px 24px;display:flex;flex-direction:column;gap:18px;max-width:1400px;margin:0 auto}
 .tabs{display:flex;gap:12px;flex-wrap:wrap}
-.tab{padding:12px 28px;border-radius:10px;font-size:16px;font-weight:700;border:2px solid #0F766E;background:#fff;color:#0B5A54}
+.tab{padding:12px 24px;border-radius:10px;font-size:16px;font-weight:700;border:2px solid #0F766E;background:#fff;color:#0B5A54}
 .tab.on{background:#0F766E;color:#fff}
+.tab.data{margin-left:auto;border-color:#4A5A53;color:#14201B}
+.tab.data.on{background:#14201B;color:#fff;border-color:#14201B}
 .cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .side{flex:1 1 280px;max-width:420px;min-width:0;background:#fff;border:1px solid #D9E0DB;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .side label{font-size:13px;font-weight:600;color:#4A5A53;padding:4px 6px 0}
-.side input{font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #9FB0A7;border-radius:8px;color:#14201B;background:#fff;min-width:0}
+.side input{font-size:15px;padding:11px 12px;border:1px solid #9FB0A7;border-radius:8px;color:#14201B;background:#fff;min-width:0}
 .item{text-align:left;border:1px solid transparent;background:#fff;color:#14201B;border-radius:8px;padding:10px 12px}
 .item.on{border-color:#0F766E;background:#E3F4F1}
 .item b{display:block;font-size:15px}
@@ -27,13 +30,17 @@ button{font-family:inherit;cursor:pointer}
 h2{margin:0;font-size:22px}
 .sub{font-size:14px;color:#4A5A53}
 .card{background:#fff;border:1px solid #D9E0DB;border-radius:12px;overflow:hidden}
-.card>.h{padding:14px 20px;border-bottom:1px solid #E6EBE7;font-size:16px;font-weight:700}
+.card>.h{padding:14px 20px;border-bottom:1px solid #E6EBE7;font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .scroll{overflow-x:auto}
 .row{display:grid;gap:12px;padding:12px 20px;border-top:1px solid #E6EBE7;font-size:14px;align-items:center}
 .row.head{background:#F4F6F4;font-size:12px;font-weight:600;color:#4A5A53;border-top:0;padding:10px 20px}
 .g-lane{grid-template-columns:0.9fr 1fr 1.6fr 0.8fr 0.8fr;min-width:640px}
 .g-cus{grid-template-columns:0.9fr 1fr 1fr 1fr 1.6fr;min-width:720px}
 .g-air{grid-template-columns:1.2fr 2fr 1.4fr 0.9fr 0.8fr;min-width:720px}
+.e-sup{grid-template-columns:1.5fr 1.5fr 70px;min-width:480px}
+.e-one{grid-template-columns:1fr 70px;min-width:320px}
+.e-sl{grid-template-columns:1.2fr 0.9fr 1.1fr 2.2fr 1fr 0.7fr 70px;min-width:980px}
+.e-cl{grid-template-columns:1.2fr 0.9fr 1fr 1.1fr 0.8fr 70px;min-width:760px}
 .three{display:flex;flex-wrap:wrap;gap:16px}
 .three .card{flex:1 1 280px;min-width:0}
 .li{padding:12px 20px;border-top:1px solid #E6EBE7;font-size:14px}
@@ -45,6 +52,13 @@ h2{margin:0;font-size:22px}
 .tag2{display:inline-block;background:#F4F6F4;border:1px solid #D9E0DB;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;margin:0 6px 6px 0}
 .warn{color:#8A3B05}
 .small{font-size:12px;color:#4A5A53}
+.row input[type=text],.row input[type=number],.row select{width:100%;font-size:14px;padding:8px 10px;border:1px solid #9FB0A7;border-radius:6px;background:#fff;color:#14201B;min-width:0}
+.chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;margin:0 8px 4px 0;white-space:nowrap}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid #0F766E;background:#fff;color:#0B5A54;font-size:14px;font-weight:600}
+.btn.pri{background:#0F766E;color:#fff}
+.btn.del{border-color:#B45309;color:#8A3B05;padding:7px 10px;font-size:13px}
+.note{background:#FFF7ED;border:1px solid #F5D0A5;color:#5A2D05;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
 </head>
 <body>
@@ -52,7 +66,7 @@ h2{margin:0;font-size:22px}
 <div class="wrap">
   <div class="tabs" id="tabs"></div>
   <div class="cols">
-    <div class="side">
+    <div class="side" id="side">
       <label for="q" id="qlabel"></label>
       <input id="q" type="text" autocomplete="off">
       <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
@@ -62,119 +76,135 @@ h2{margin:0;font-size:22px}
 </div>
 
 <script>
-/* ===== DỮ LIỆU: sửa phần này để thay bằng dữ liệu thật =====
-   Đặt SAMPLE = false để ẩn nhãn "Dữ liệu mẫu". */
-const SAMPLE = true;
+const KEY = 'lanematch.v1';
 const PL = { gen: 'Hàng thường', dg: 'DG', per: 'Hàng lạnh', pha: 'Pharma', exp: 'Express' };
-const SUPS = {
-  A: { name: 'Supplier A', type: 'Co-loader / đại lý' },
-  B: { name: 'Supplier B', type: 'Co-loader / đại lý' },
-  C: { name: 'Supplier C', type: 'Co-loader / đại lý' },
-  D: { name: 'Supplier D', type: 'Co-loader / đại lý' },
-  E: { name: 'Supplier E', type: 'Co-loader / đại lý' }
-};
-const AIRLINES = ['P', 'Q', 'R', 'S'];
-// s = supplier, lane = tuyến, air = airline, p = loại hàng nhận, freq = tần suất, rate = giá tham khảo USD/kg
-const SL = [
-  { s: 'A', lane: 'HAN-LAX', air: 'P', p: ['gen', 'dg'], freq: 'T2 · T4 · T6', rate: 3.9 },
-  { s: 'A', lane: 'HAN-ICN', air: 'Q', p: ['gen', 'exp'], freq: 'Hằng ngày', rate: 1.2 },
-  { s: 'B', lane: 'HAN-LAX', air: 'R', p: ['gen', 'per', 'pha'], freq: 'T3 · T5 · CN', rate: 4.2 },
-  { s: 'B', lane: 'SGN-FRA', air: 'R', p: ['gen', 'pha'], freq: 'T2 · T5', rate: 3.6 },
-  { s: 'C', lane: 'SGN-FRA', air: 'S', p: ['gen', 'dg', 'per'], freq: 'T3 · T6 · CN', rate: 3.4 },
-  { s: 'C', lane: 'SGN-NRT', air: 'Q', p: ['gen', 'exp'], freq: 'Hằng ngày', rate: 1.9 },
-  { s: 'D', lane: 'HAN-LAX', air: 'P', p: ['gen', 'exp'], freq: 'Hằng ngày', rate: 4.5 },
-  { s: 'D', lane: 'HAN-SYD', air: 'S', p: ['gen', 'per'], freq: 'T4 · T7', rate: 2.8 },
-  { s: 'E', lane: 'SGN-NRT', air: 'Q', p: ['gen', 'per', 'pha'], freq: 'T2 · T4 · T6', rate: 2.1 },
-  { s: 'E', lane: 'HAN-ICN', air: 'Q', p: ['gen', 'dg'], freq: 'T3 · T5', rate: 1.1 }
-];
-const CU = [
-  { id: 'K1', name: 'Khách A', lanes: [{ lane: 'HAN-LAX', kg: 1200, p: 'gen', air: 'P' }, { lane: 'HAN-ICN', kg: 800, p: 'exp', air: 'Q' }] },
-  { id: 'K2', name: 'Khách B', lanes: [{ lane: 'SGN-FRA', kg: 2500, p: 'pha', air: 'R' }, { lane: 'SGN-NRT', kg: 600, p: 'gen', air: 'Q' }] },
-  { id: 'K3', name: 'Khách C', lanes: [{ lane: 'HAN-LAX', kg: 900, p: 'dg', air: 'P' }, { lane: 'HAN-SYD', kg: 400, p: 'per', air: 'S' }] },
-  { id: 'K4', name: 'Khách D', lanes: [{ lane: 'SGN-FRA', kg: 1800, p: 'gen', air: 'S' }, { lane: 'HAN-SYD', kg: 1500, p: 'dg', air: 'S' }] },
-  { id: 'K5', name: 'Khách E', lanes: [{ lane: 'SGN-NRT', kg: 300, p: 'pha', air: 'Q' }, { lane: 'HAN-ICN', kg: 500, p: 'pha', air: 'Q' }] }
-];
-/* ===== HẾT PHẦN DỮ LIỆU ===== */
-
-const st = { tab: 'sup', sid: 'A', cid: 'K1', aid: 'P', q: '' };
-const $ = (id) => document.getElementById(id);
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmtKg = (n) => n.toLocaleString('vi-VN') + ' kg';
-const fmtRate = (n) => '$' + n.toFixed(1) + '/kg';
-const nF = (f) => (f.indexOf('Hằng') === 0 ? 7 : f.split('·').length);
 const prodKeys = Object.keys(PL);
 
-function levelOf(x) {
-  const others = SL.filter((r) => r.lane === x.lane);
-  const cheap = others.length > 1 && x.rate === Math.min.apply(null, others.map((r) => r.rate));
-  const n = nF(x.freq);
-  const why = n + ' chuyến/tuần' + (cheap ? ' · giá tốt nhất' : '');
-  if (n >= 5 || cheap) return { lv: 3, text: 'Mạnh', why };
-  if (n >= 3) return { lv: 2, text: 'Vừa', why };
-  return { lv: 1, text: 'Yếu', why };
+/* Dữ liệu mẫu ban đầu. Bạn có thể sửa toàn bộ trong mục "Dữ liệu" ngay trên trang. */
+function DEFAULT() {
+  const T = 'Co-loader / đại lý';
+  return {
+    sample: true,
+    sups: ['A', 'B', 'C', 'D', 'E'].map((x) => ({ id: 's' + x, name: 'Supplier ' + x, type: T })),
+    airs: ['P', 'Q', 'R', 'S'].map((x) => ({ id: 'a' + x, name: 'Airline ' + x })),
+    sl: [
+      ['A', 'HAN-LAX', 'P', ['gen', 'dg'], 'T2 T4 T6', 3.9], ['A', 'HAN-ICN', 'Q', ['gen', 'exp'], 'Hằng ngày', 1.2],
+      ['B', 'HAN-LAX', 'R', ['gen', 'per', 'pha'], 'T3 T5 CN', 4.2], ['B', 'SGN-FRA', 'R', ['gen', 'pha'], 'T2 T5', 3.6],
+      ['C', 'SGN-FRA', 'S', ['gen', 'dg', 'per'], 'T3 T6 CN', 3.4], ['C', 'SGN-NRT', 'Q', ['gen', 'exp'], 'Hằng ngày', 1.9],
+      ['D', 'HAN-LAX', 'P', ['gen', 'exp'], 'Hằng ngày', 4.5], ['D', 'HAN-SYD', 'S', ['gen', 'per'], 'T4 T7', 2.8],
+      ['E', 'SGN-NRT', 'Q', ['gen', 'per', 'pha'], 'T2 T4 T6', 2.1], ['E', 'HAN-ICN', 'Q', ['gen', 'dg'], 'T3 T5', 1.1]
+    ].map((r, i) => ({ id: 'l' + i, s: 's' + r[0], lane: r[1], air: 'a' + r[2], p: r[3], freq: r[4], rate: r[5] })),
+    cu: ['A', 'B', 'C', 'D', 'E'].map((x) => ({ id: 'k' + x, name: 'Khách ' + x })),
+    cl: [
+      ['A', 'HAN-LAX', 'gen', 'P', 1200], ['A', 'HAN-ICN', 'exp', 'Q', 800], ['B', 'SGN-FRA', 'pha', 'R', 2500], ['B', 'SGN-NRT', 'gen', 'Q', 600],
+      ['C', 'HAN-LAX', 'dg', 'P', 900], ['C', 'HAN-SYD', 'per', 'S', 400], ['D', 'SGN-FRA', 'gen', 'S', 1800], ['D', 'HAN-SYD', 'dg', 'S', 1500],
+      ['E', 'SGN-NRT', 'pha', 'Q', 300], ['E', 'HAN-ICN', 'pha', 'Q', 500]
+    ].map((r, i) => ({ id: 'c' + i, c: 'k' + r[0], lane: r[1], p: r[2], air: 'a' + r[3], kg: r[4] }))
+  };
 }
-const ent = SL.map((x) => Object.assign({}, x, { L: levelOf(x), n: nF(x.freq) }));
-const byLv = (a, b) => (b.L.lv - a.L.lv) || (b.n - a.n) || (a.rate - b.rate);
-const tagsOf = (arr) => arr.map((k) => '<span class="tag">' + esc(PL[k]) + '</span>').join('');
+const valid = (d) => d && ['sups', 'airs', 'sl', 'cu', 'cl'].every((k) => Array.isArray(d[k]));
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return d; } catch (e) {} return DEFAULT(); }
+let DB = load();
+function save() { DB.sample = false; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} updateBadge(); }
+const uid = () => 'x' + Math.random().toString(36).slice(2, 9);
+
+const st = { tab: 'sup', sid: '', cid: '', aid: '', q: '', msg: '' };
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const by = (arr, id) => arr.find((x) => x.id === id);
+const fmtKg = (n) => (n || 0).toLocaleString('vi-VN') + ' kg';
+const fmtRate = (n) => (n > 0 ? '$' + n.toFixed(1) + '/kg' : 'chưa có giá');
+const rk = (r) => (r > 0 ? r : 1e9);
+const aName = (id) => (by(DB.airs, id) || { name: '?' }).name;
+const sName = (id) => (by(DB.sups, id) || { name: '?' }).name;
+const tagsOf = (arr) => (arr || []).map((k) => '<span class="tag">' + esc(PL[k]) + '</span>').join('');
+
+function nF(f) {
+  f = String(f || '').toLowerCase();
+  if (/hằng ngày|hang ngay|mỗi ngày|daily/.test(f)) return 7;
+  const m = f.match(/(\d+)\s*(chuyến|chuyen|\/tuần|\/week|flight)/);
+  if (m) return +m[1];
+  const d = f.match(/\b(t[2-7]|cn|mon|tue|wed|thu|fri|sat|sun)\b/g);
+  if (d) return new Set(d).size;
+  return /^\d+$/.test(f.trim()) ? +f.trim() : 0;
+}
+let ent = [];
+function recompute() {
+  ent = DB.sl.filter((r) => by(DB.sups, r.s) && by(DB.airs, r.air)).map((x) => Object.assign({}, x, { n: nF(x.freq) }));
+  ent.forEach((x) => {
+    const others = ent.filter((r) => r.lane === x.lane && r.rate > 0);
+    const cheap = others.length > 1 && x.rate > 0 && x.rate === Math.min.apply(null, others.map((r) => r.rate));
+    const why = (x.n ? x.n + ' chuyến/tuần' : 'chưa rõ tần suất') + (cheap ? ' · giá tốt nhất' : '');
+    x.L = x.n >= 5 || cheap ? { lv: 3, text: 'Mạnh', why } : x.n >= 3 ? { lv: 2, text: 'Vừa', why } : { lv: 1, text: 'Yếu', why };
+  });
+}
+const byLv = (a, b) => (b.L.lv - a.L.lv) || (b.n - a.n) || (rk(a.rate) - rk(b.rate));
 
 function airReport(a) {
   const g = {};
   ent.filter((e) => e.air === a).forEach((e) => {
-    g[e.s] = g[e.s] || { s: e.s, items: [], fl: 0, minRate: 99, prods: [] };
-    g[e.s].items.push(e); g[e.s].fl += e.n; g[e.s].minRate = Math.min(g[e.s].minRate, e.rate);
-    e.p.forEach((k) => { if (g[e.s].prods.indexOf(k) < 0) g[e.s].prods.push(k); });
+    g[e.s] = g[e.s] || { s: e.s, items: [], fl: 0, minRate: 0, prods: [] };
+    const o = g[e.s]; o.items.push(e); o.fl += e.n;
+    if (e.rate > 0 && (!o.minRate || e.rate < o.minRate)) o.minRate = e.rate;
+    (e.p || []).forEach((k) => { if (o.prods.indexOf(k) < 0) o.prods.push(k); });
   });
-  return Object.keys(g).map((k) => g[k]).sort((x, y) => (y.fl - x.fl) || (x.minRate - y.minRate));
+  return Object.keys(g).map((k) => g[k]).sort((x, y) => (y.fl - x.fl) || (rk(x.minRate) - rk(y.minRate)));
 }
 
 function buildList() {
   const tokens = st.q.toLowerCase().split(' ').filter(Boolean);
   const match = (hay) => tokens.every((t) => hay.toLowerCase().indexOf(t) >= 0);
   if (st.tab === 'sup') {
-    return Object.keys(SUPS).map((id) => {
-      const mine = ent.filter((e) => e.s === id).sort(byLv);
+    return DB.sups.map((s) => {
+      const mine = ent.filter((e) => e.s === s.id).sort(byLv);
       const strong = mine.filter((e) => e.L.lv === 3);
       const airs = [];
-      strong.forEach((e) => { if (airs.indexOf('Airline ' + e.air) < 0) airs.push('Airline ' + e.air); });
-      return { id, name: SUPS[id].name, sel: st.sid === id,
-        hay: SUPS[id].name + ' ' + mine.map((e) => e.lane + ' airline ' + e.air + ' ' + e.p.map((k) => PL[k]).join(' ')).join(' '),
+      strong.forEach((e) => { if (airs.indexOf(aName(e.air)) < 0) airs.push(aName(e.air)); });
+      return { id: s.id, name: s.name, sel: st.sid === s.id,
+        hay: s.name + ' ' + mine.map((e) => e.lane + ' ' + aName(e.air) + ' ' + (e.p || []).map((k) => PL[k]).join(' ')).join(' '),
         sub: 'Mạnh: ' + (strong.length ? strong.map((e) => e.lane).join(', ') + ' · ' + airs.join(', ') : 'chưa có tuyến nổi bật') };
     }).filter((x) => match(x.hay));
   }
   if (st.tab === 'air') {
-    return AIRLINES.map((a) => {
-      const r = airReport(a);
-      const items = ent.filter((e) => e.air === a);
-      return { id: a, name: 'Airline ' + a, sel: st.aid === a,
-        hay: 'Airline ' + a + ' ' + r.map((g) => SUPS[g.s].name).join(' ') + ' ' + items.map((e) => e.lane + ' ' + e.p.map((k) => PL[k]).join(' ')).join(' '),
-        sub: r.length ? 'Mạnh nhất: ' + SUPS[r[0].s].name + ' (' + r[0].fl + ' chuyến/tuần)' : 'Chưa có supplier' };
+    return DB.airs.map((a) => {
+      const r = airReport(a.id);
+      return { id: a.id, name: a.name, sel: st.aid === a.id,
+        hay: a.name + ' ' + r.map((g) => sName(g.s)).join(' ') + ' ' + ent.filter((e) => e.air === a.id).map((e) => e.lane).join(' '),
+        sub: r.length ? 'Mạnh nhất: ' + sName(r[0].s) + ' (' + r[0].fl + ' chuyến/tuần)' : 'Chưa có supplier' };
     }).filter((x) => match(x.hay));
   }
-  return CU.map((c) => ({ id: c.id, name: c.name, sel: st.cid === c.id,
-    hay: c.name + ' ' + c.lanes.map((l) => l.lane + ' airline ' + l.air + ' ' + PL[l.p]).join(' '),
-    sub: c.lanes.map((l) => l.lane + ' · ' + PL[l.p]).join(' · ') })).filter((x) => match(x.hay));
+  return DB.cu.map((c) => {
+    const ls = DB.cl.filter((l) => l.c === c.id);
+    return { id: c.id, name: c.name, sel: st.cid === c.id,
+      hay: c.name + ' ' + ls.map((l) => l.lane + ' ' + aName(l.air) + ' ' + PL[l.p]).join(' '),
+      sub: ls.length ? ls.map((l) => l.lane + ' · ' + PL[l.p]).join(' · ') : 'Chưa có tuyến' };
+  }).filter((x) => match(x.hay));
 }
+const empty = (t) => '<div class="card"><div class="li warn">' + t + '</div></div>';
 
 function supplierDetail() {
-  const sid = st.sid, mine = ent.filter((e) => e.s === sid).sort(byLv);
-  const lanes = mine.map((e) => '<div class="row g-lane"><div><b>' + esc(e.lane) + '</b></div>' +
+  const s = by(DB.sups, st.sid);
+  if (!s) return empty('Chưa có supplier. Vào mục "Dữ liệu" để thêm.');
+  const mine = ent.filter((e) => e.s === s.id).sort(byLv);
+  const lanes = mine.map((e) => '<div class="row g-lane"><div><b>' + esc(e.lane || '(chưa nhập tuyến)') + '</b></div>' +
     '<div><span class="pill lv' + e.L.lv + '">' + e.L.text + '</span><div class="small" style="margin-top:4px">' + esc(e.L.why) + '</div></div>' +
-    '<div>' + tagsOf(e.p) + '</div><div>Airline ' + esc(e.air) + '</div><div><b>' + fmtRate(e.rate) + '</b></div></div>').join('');
+    '<div>' + tagsOf(e.p) + '</div><div>' + esc(aName(e.air)) + '</div><div><b>' + fmtRate(e.rate) + '</b></div></div>').join('') ||
+    '<div class="li warn">Supplier này chưa có tuyến nào. Vào mục "Dữ liệu" để thêm.</div>';
   const am = {};
   mine.forEach((e) => { (am[e.air] = am[e.air] || []).push(e); });
   const airs = Object.keys(am).map((a) => ({ a, items: am[a], fl: am[a].reduce((t, e) => t + e.n, 0) }))
     .sort((x, y) => (y.items.length - x.items.length) || (y.fl - x.fl))
-    .map((g) => '<div class="li"><b>Airline ' + esc(g.a) + '</b><span>' + g.items.length + ' tuyến · ' + g.fl + ' chuyến/tuần · ' + g.items.map((e) => esc(e.lane)).join(', ') + '</span></div>').join('');
-  const prods = prodKeys.map((k) => ({ k, ls: mine.filter((e) => e.p.indexOf(k) >= 0).map((e) => e.lane) })).filter((x) => x.ls.length)
+    .map((g) => '<div class="li"><b>' + esc(aName(g.a)) + '</b><span>' + g.items.length + ' tuyến · ' + g.fl + ' chuyến/tuần · ' + g.items.map((e) => esc(e.lane)).join(', ') + '</span></div>').join('') || '<div class="li">—</div>';
+  const prods = prodKeys.map((k) => ({ k, ls: mine.filter((e) => (e.p || []).indexOf(k) >= 0).map((e) => e.lane) })).filter((x) => x.ls.length)
     .sort((x, y) => y.ls.length - x.ls.length)
-    .map((x) => '<div class="li"><b>' + esc(PL[x.k]) + '</b><span>' + x.ls.length + ' tuyến · ' + x.ls.map(esc).join(', ') + '</span></div>').join('');
+    .map((x) => '<div class="li"><b>' + esc(PL[x.k]) + '</b><span>' + x.ls.length + ' tuyến · ' + x.ls.map(esc).join(', ') + '</span></div>').join('') || '<div class="li">—</div>';
   let custs = '';
-  CU.forEach((c) => {
-    const hits = c.lanes.filter((cl) => mine.some((e) => e.lane === cl.lane && e.p.indexOf(cl.p) >= 0 && e.L.lv >= 2));
+  DB.cu.forEach((c) => {
+    const hits = DB.cl.filter((cl) => cl.c === c.id && mine.some((e) => e.lane === cl.lane && (e.p || []).indexOf(cl.p) >= 0 && e.L.lv >= 2));
     if (hits.length) custs += '<div class="li"><b>' + esc(c.name) + '</b><span>' + hits.map((h) => esc(h.lane) + ' · ' + esc(PL[h.p]) + ' · ' + fmtKg(h.kg)).join(' | ') + '</span></div>';
   });
   if (!custs) custs = '<div class="li warn">Chưa có khách nào khớp tuyến mạnh của supplier này.</div>';
-  return '<div><h2>' + esc(SUPS[sid].name) + '</h2><div class="sub">' + esc(SUPS[sid].type) + '</div></div>' +
+  return '<div><h2>' + esc(s.name) + '</h2><div class="sub">' + esc(s.type) + '</div></div>' +
     '<div class="card"><div class="h">Mạnh tuyến nào</div><div class="scroll">' + lanes + '</div></div>' +
     '<div class="three"><div class="card"><div class="h">Mạnh airline nào</div>' + airs + '</div>' +
     '<div class="card"><div class="h">Mạnh line hàng nào</div>' + prods + '</div>' +
@@ -182,54 +212,151 @@ function supplierDetail() {
 }
 
 function airlineDetail() {
-  const rep = airReport(st.aid);
+  const a = by(DB.airs, st.aid);
+  if (!a) return empty('Chưa có airline. Vào mục "Dữ liệu" để thêm.');
+  const rep = airReport(a.id);
   const rows = rep.map((g, i) => {
     const lv = i === 0 ? 3 : (g.fl >= 5 ? 2 : 1);
     const badge = i === 0 ? 'Mạnh nhất với airline này' : (g.fl >= 5 ? 'Mạnh' : 'Vừa');
-    return '<div class="row g-air"><div><b>' + esc(SUPS[g.s].name) + '</b><div class="small" style="margin-bottom:6px">' + esc(SUPS[g.s].type) + '</div><span class="pill lv' + lv + '">' + badge + '</span></div>' +
-      '<div>' + g.items.slice().sort(byLv).map((e) => '<span class="tag2">' + esc(e.lane) + ' · ' + e.n + ' chuyến/tuần</span>').join('') + '</div>' +
+    return '<div class="row g-air"><div><b>' + esc(sName(g.s)) + '</b><div class="small" style="margin-bottom:6px">' + esc((by(DB.sups, g.s) || {}).type) + '</div><span class="pill lv' + lv + '">' + badge + '</span></div>' +
+      '<div>' + g.items.slice().sort(byLv).map((e) => '<span class="tag2">' + esc(e.lane) + ' · ' + (e.n ? e.n + ' chuyến/tuần' : 'chưa rõ tần suất') + '</span>').join('') + '</div>' +
       '<div>' + tagsOf(g.prods) + '</div><div><b>' + g.fl + ' chuyến/tuần</b></div><div><b>' + fmtRate(g.minRate) + '</b></div></div>';
-  }).join('');
-  return '<div><h2>Airline ' + esc(st.aid) + '</h2><div class="sub">' + rep.length + ' supplier làm với airline này, xếp theo tổng số chuyến mỗi tuần</div></div>' +
+  }).join('') || '<div class="li warn">Chưa có supplier nào làm với airline này.</div>';
+  return '<div><h2>' + esc(a.name) + '</h2><div class="sub">' + rep.length + ' supplier làm với airline này, xếp theo tổng số chuyến mỗi tuần</div></div>' +
     '<div class="card"><div class="h">Supplier mạnh airline này</div><div class="scroll"><div class="row head g-air"><div>Supplier</div><div>Tuyến làm với airline này</div><div>Nhận loại hàng</div><div>Tổng chuyến</div><div>Giá thấp nhất</div></div>' + rows + '</div></div>';
 }
 
 function customerDetail() {
-  const cur = CU.find((c) => c.id === st.cid);
-  const tot = cur.lanes.reduce((t, l) => t + l.kg, 0);
-  const rows = cur.lanes.slice().sort((a, b) => b.kg - a.kg).map((cl) => {
-    const top = ent.filter((e) => e.lane === cl.lane && e.p.indexOf(cl.p) >= 0).sort(byLv)[0];
-    return '<div class="row g-cus"><div><b>' + esc(cl.lane) + '</b></div><div><span class="tag">' + esc(PL[cl.p]) + '</span></div><div>Airline ' + esc(cl.air) + '</div>' +
-      '<div><b>' + fmtKg(cl.kg) + '/tháng</b><div class="small">' + Math.round((cl.kg * 100) / tot) + '% tổng hàng</div></div>' +
-      '<div>' + (top ? '<b>' + esc(SUPS[top.s].name) + '</b><div class="small">' + top.L.text + ' · Airline ' + esc(top.air) + ' · ' + fmtRate(top.rate) + '</div>'
+  const c = by(DB.cu, st.cid);
+  if (!c) return empty('Chưa có customer. Vào mục "Dữ liệu" để thêm.');
+  const ls = DB.cl.filter((l) => l.c === c.id);
+  const tot = ls.reduce((t, l) => t + (l.kg || 0), 0);
+  const rows = ls.slice().sort((a, b) => b.kg - a.kg).map((cl) => {
+    const top = ent.filter((e) => e.lane === cl.lane && (e.p || []).indexOf(cl.p) >= 0).sort(byLv)[0];
+    return '<div class="row g-cus"><div><b>' + esc(cl.lane || '(chưa nhập tuyến)') + '</b></div><div><span class="tag">' + esc(PL[cl.p]) + '</span></div><div>' + esc(aName(cl.air)) + '</div>' +
+      '<div><b>' + fmtKg(cl.kg) + '/tháng</b><div class="small">' + (tot ? Math.round((cl.kg * 100) / tot) : 0) + '% tổng hàng</div></div>' +
+      '<div>' + (top ? '<b>' + esc(sName(top.s)) + '</b><div class="small">' + top.L.text + ' · ' + esc(aName(top.air)) + ' · ' + fmtRate(top.rate) + '</div>'
         : '<b class="warn">Chưa có supplier</b><div class="small">Cần tìm thêm đối tác cho loại hàng này</div>') + '</div></div>';
-  }).join('');
-  return '<div><h2>' + esc(cur.name) + '</h2><div class="sub">Tổng ' + fmtKg(tot) + '/tháng · ' + cur.lanes.length + ' tuyến</div></div>' +
+  }).join('') || '<div class="li warn">Khách này chưa có tuyến nào. Vào mục "Dữ liệu" để thêm.</div>';
+  return '<div><h2>' + esc(c.name) + '</h2><div class="sub">Tổng ' + fmtKg(tot) + '/tháng · ' + ls.length + ' tuyến</div></div>' +
     '<div class="card"><div class="h">Hàng gì, đi tuyến nào, line nào</div><div class="scroll"><div class="row head g-cus"><div>Tuyến</div><div>Hàng</div><div>Airline hay đi</div><div>Sản lượng</div><div>Supplier đề xuất</div></div>' + rows + '</div></div>';
 }
 
+/* ====== Mục Dữ liệu: sửa tên, thêm, xóa ====== */
+const attr = (t, i, k) => ' data-t="' + t + '" data-i="' + esc(i) + '" data-k="' + k + '"';
+const tin = (t, i, k, v, ph) => '<input type="text"' + attr(t, i, k) + ' value="' + esc(v) + '" placeholder="' + esc(ph || '') + '">';
+const nin = (t, i, k, v) => '<input type="number" min="0" step="any"' + attr(t, i, k) + ' value="' + (v || '') + '">';
+const sel = (t, i, k, opts, cur) => '<select' + attr(t, i, k) + '>' + opts.map((o) => '<option value="' + esc(o.id) + '"' + (o.id === cur ? ' selected' : '') + '>' + esc(o.name) + '</option>').join('') + '</select>';
+const del = (t, i) => '<button class="btn del" data-act="del" data-t="' + t + '" data-i="' + esc(i) + '">Xóa</button>';
+const sect = (title, t, head, cls, rows, addLabel) => '<div class="card"><div class="h"><span>' + title + '</span><button class="btn pri" data-act="add" data-t="' + t + '">+ ' + addLabel + '</button></div><div class="scroll">' +
+  '<div class="row head ' + cls + '">' + head.map((h) => '<div>' + h + '</div>').join('') + '</div>' + (rows || '<div class="li warn">Chưa có dòng nào.</div>') + '</div></div>';
+
+function dataEditor() {
+  const prodOpts = prodKeys.map((k) => ({ id: k, name: PL[k] }));
+  const R = {
+    sups: DB.sups.map((s) => '<div class="row e-sup">' + tin('sups', s.id, 'name', s.name, 'Tên supplier') + tin('sups', s.id, 'type', s.type, 'Loại (co-loader, đại lý...)') + del('sups', s.id) + '</div>').join(''),
+    airs: DB.airs.map((a) => '<div class="row e-one">' + tin('airs', a.id, 'name', a.name, 'Tên airline') + del('airs', a.id) + '</div>').join(''),
+    cu: DB.cu.map((c) => '<div class="row e-one">' + tin('cu', c.id, 'name', c.name, 'Tên khách hàng') + del('cu', c.id) + '</div>').join(''),
+    sl: DB.sl.map((r) => '<div class="row e-sl">' + sel('sl', r.id, 's', DB.sups, r.s) + tin('sl', r.id, 'lane', r.lane, 'HAN-LAX') + sel('sl', r.id, 'air', DB.airs, r.air) +
+      '<div>' + prodKeys.map((k) => '<label class="chk"><input type="checkbox"' + attr('sl', r.id, 'p') + ' data-v="' + k + '"' + ((r.p || []).indexOf(k) >= 0 ? ' checked' : '') + '>' + esc(PL[k]) + '</label>').join('') + '</div>' +
+      tin('sl', r.id, 'freq', r.freq, 'T2 T4 T6 hoặc Hằng ngày') + nin('sl', r.id, 'rate', r.rate) + del('sl', r.id) + '</div>').join(''),
+    cl: DB.cl.map((r) => '<div class="row e-cl">' + sel('cl', r.id, 'c', DB.cu, r.c) + tin('cl', r.id, 'lane', r.lane, 'HAN-LAX') + sel('cl', r.id, 'p', prodOpts, r.p) +
+      sel('cl', r.id, 'air', DB.airs, r.air) + nin('cl', r.id, 'kg', r.kg) + del('cl', r.id) + '</div>').join('')
+  };
+  return '<div><h2>Dữ liệu</h2><div class="sub">Sửa trực tiếp vào ô, tự lưu khi bạn bấm ra ngoài ô.</div></div>' +
+    '<div class="note"><b>Lưu ý:</b> dữ liệu bạn nhập chỉ nằm trong trình duyệt này, không đưa lên mạng và người khác mở link sẽ không thấy. Muốn chia sẻ cho đồng nghiệp: bấm "Tải về JSON", gửi file, họ vào mục này bấm "Nạp từ JSON". ' +
+    (st.msg ? '<br><b class="warn">' + esc(st.msg) + '</b>' : '') + '</div>' +
+    '<div class="bar"><button class="btn pri" data-act="export">Tải về JSON</button><label class="btn" style="cursor:pointer">Nạp từ JSON<input id="imp" type="file" accept="application/json,.json" style="display:none"></label>' +
+    '<button class="btn" data-act="clear">Xóa hết để nhập từ đầu</button><button class="btn" data-act="reset">Khôi phục dữ liệu mẫu</button></div>' +
+    sect('1. Supplier', 'sups', ['Tên supplier', 'Loại', ''], 'e-sup', R.sups, 'Thêm supplier') +
+    sect('2. Airline', 'airs', ['Tên airline', ''], 'e-one', R.airs, 'Thêm airline') +
+    sect('3. Customer', 'cu', ['Tên khách hàng', ''], 'e-one', R.cu, 'Thêm customer') +
+    sect('4. Supplier làm tuyến nào, với airline nào', 'sl', ['Supplier', 'Tuyến', 'Airline', 'Nhận loại hàng', 'Tần suất', 'Giá USD/kg', ''], 'e-sl', R.sl, 'Thêm dòng') +
+    sect('5. Customer có hàng gì, đi tuyến nào', 'cl', ['Customer', 'Tuyến', 'Hàng', 'Airline hay đi', 'Kg/tháng', ''], 'e-cl', R.cl, 'Thêm dòng');
+}
+
+function updateBadge() { $('sample').style.display = DB.sample ? '' : 'none'; }
+function fixSel() {
+  if (!by(DB.sups, st.sid)) st.sid = (DB.sups[0] || {}).id || '';
+  if (!by(DB.airs, st.aid)) st.aid = (DB.airs[0] || {}).id || '';
+  if (!by(DB.cu, st.cid)) st.cid = (DB.cu[0] || {}).id || '';
+}
 function render(full) {
+  recompute(); fixSel(); updateBadge();
+  const isData = st.tab === 'data';
+  $('side').style.display = isData ? 'none' : '';
   if (full) {
-    $('tabs').innerHTML = [['sup', 'Supplier'], ['air', 'Airline'], ['cus', 'Customer']]
-      .map(([id, l]) => '<button class="tab' + (st.tab === id ? ' on' : '') + '" data-tab="' + id + '">' + l + '</button>').join('');
-    $('qlabel').textContent = { sup: 'Tìm supplier', air: 'Tìm airline', cus: 'Tìm customer' }[st.tab];
-    $('q').placeholder = { sup: 'Tên, tuyến, airline hoặc loại hàng. Ví dụ: HAN-LAX', air: 'Tên airline hoặc supplier. Ví dụ: Airline Q', cus: 'Tên, tuyến, airline hoặc loại hàng. Ví dụ: Pharma' }[st.tab];
+    $('tabs').innerHTML = [['sup', 'Supplier'], ['air', 'Airline'], ['cus', 'Customer'], ['data', 'Dữ liệu']]
+      .map(([id, l]) => '<button class="tab' + (id === 'data' ? ' data' : '') + (st.tab === id ? ' on' : '') + '" data-tab="' + id + '">' + l + '</button>').join('');
+    $('qlabel').textContent = { sup: 'Tìm supplier', air: 'Tìm airline', cus: 'Tìm customer' }[st.tab] || '';
+    $('q').placeholder = { sup: 'Tên, tuyến, airline hoặc loại hàng', air: 'Tên airline hoặc supplier', cus: 'Tên, tuyến, airline hoặc loại hàng' }[st.tab] || '';
     $('q').value = st.q;
   }
-  const list = buildList();
-  $('list').innerHTML = list.map((x) => '<button class="item' + (x.sel ? ' on' : '') + '" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + '</span></button>').join('') ||
-    '<div class="warn" style="padding:12px 8px;font-size:14px">Không có kết quả khớp.</div>';
+  if (isData) { $('detail').innerHTML = dataEditor(); return; }
+  $('list').innerHTML = buildList().map((x) => '<button class="item' + (x.sel ? ' on' : '') + '" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + '</span></button>').join('') ||
+    '<div class="warn" style="padding:12px 8px;font-size:14px">Không có kết quả. Nếu chưa có dữ liệu, vào mục "Dữ liệu" để thêm.</div>';
   $('detail').innerHTML = st.tab === 'sup' ? supplierDetail() : st.tab === 'air' ? airlineDetail() : customerDetail();
 }
 
-$('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { st.tab = b.dataset.tab; st.q = ''; render(true); } });
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { st.tab = b.dataset.tab; st.q = ''; st.msg = ''; render(true); } });
 $('list').addEventListener('click', (e) => {
   const b = e.target.closest('[data-id]'); if (!b) return;
   if (st.tab === 'sup') st.sid = b.dataset.id; else if (st.tab === 'air') st.aid = b.dataset.id; else st.cid = b.dataset.id;
   render(false);
 });
 $('q').addEventListener('input', (e) => { st.q = e.target.value; render(false); });
-if (!SAMPLE) $('sample').style.display = 'none';
+
+const NEW = {
+  sups: () => ({ id: uid(), name: 'Supplier mới', type: 'Co-loader / đại lý' }),
+  airs: () => ({ id: uid(), name: 'Airline mới' }),
+  cu: () => ({ id: uid(), name: 'Khách mới' }),
+  sl: () => ({ id: uid(), s: DB.sups[0].id, lane: '', air: DB.airs[0].id, p: ['gen'], freq: '', rate: 0 }),
+  cl: () => ({ id: uid(), c: DB.cu[0].id, lane: '', p: 'gen', air: DB.airs[0].id, kg: 0 })
+};
+function download() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' }));
+  a.download = 'lane-match-data.json'; document.body.appendChild(a); a.click(); a.remove();
+}
+$('detail').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, t = b.dataset.t;
+  st.msg = '';
+  if (act === 'add') {
+    if (t === 'sl' && (!DB.sups.length || !DB.airs.length)) st.msg = 'Cần thêm ít nhất 1 supplier và 1 airline trước.';
+    else if (t === 'cl' && (!DB.cu.length || !DB.airs.length)) st.msg = 'Cần thêm ít nhất 1 customer và 1 airline trước.';
+    else { DB[t].push(NEW[t]()); save(); }
+  } else if (act === 'del') {
+    const id = b.dataset.i;
+    const n = t === 'sups' ? DB.sl.filter((r) => r.s === id).length : t === 'airs' ? DB.sl.filter((r) => r.air === id).length + DB.cl.filter((r) => r.air === id).length : t === 'cu' ? DB.cl.filter((r) => r.c === id).length : 0;
+    if (!confirm('Xóa dòng này' + (n ? ' và ' + n + ' dòng liên quan' : '') + '?')) return;
+    DB[t] = DB[t].filter((r) => r.id !== id);
+    if (t === 'sups') DB.sl = DB.sl.filter((r) => r.s !== id);
+    if (t === 'airs') { DB.sl = DB.sl.filter((r) => r.air !== id); DB.cl = DB.cl.filter((r) => r.air !== id); }
+    if (t === 'cu') DB.cl = DB.cl.filter((r) => r.c !== id);
+    save();
+  } else if (act === 'export') { download(); return; }
+  else if (act === 'clear') { if (!confirm('Xóa toàn bộ dữ liệu hiện có để nhập từ đầu?')) return; DB = { sample: false, sups: [], airs: [], sl: [], cu: [], cl: [] }; save(); }
+  else if (act === 'reset') { if (!confirm('Khôi phục dữ liệu mẫu? Dữ liệu bạn đã nhập sẽ mất.')) return; DB = DEFAULT(); try { localStorage.removeItem(KEY); } catch (x) {} }
+  render(false);
+});
+$('detail').addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.id === 'imp') {
+    const f = el.files && el.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!valid(d)) throw 0; DB = d; save(); st.msg = 'Đã nạp dữ liệu từ file.'; } catch (x) { st.msg = 'File không đúng định dạng của web này.'; } render(false); };
+    rd.readAsText(f); return;
+  }
+  const t = el.dataset.t; if (!t) return;
+  const rec = by(DB[t], el.dataset.i); if (!rec) return;
+  const k = el.dataset.k;
+  if (k === 'p' && el.type === 'checkbox') { const s = new Set(rec.p || []); if (el.checked) s.add(el.dataset.v); else s.delete(el.dataset.v); rec.p = prodKeys.filter((x) => s.has(x)); }
+  else if (k === 'rate' || k === 'kg') rec[k] = Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0);
+  else if (k === 'lane') { rec.lane = el.value.trim().toUpperCase(); el.value = rec.lane; }
+  else rec[k] = el.value.trim();
+  save();
+});
 render(true);
 </script>
 </body>
